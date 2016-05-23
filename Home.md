@@ -1,1 +1,1 @@
-Bundler is a reference implementation of [heya-io](https://github.com/heya/io)'s bundling protocol. It is a customizable endpoint for [Express](http://expressjs.com/) on node.js, with tightly controlled security, and flexible options.
+Bundler is a reference implementation of [heya-io](https://github.com/heya/io)'s bundling [protocol](https://github.com/heya/bundler/wiki/Protocol). It is a customizable endpoint for [Express](http://expressjs.com/) on node.js, with tightly controlled security, and flexible options.
