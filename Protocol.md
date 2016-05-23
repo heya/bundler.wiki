@@ -31,7 +31,31 @@ Every result item has a following structure:
 
 # Optional: timing
 
-In order to profile an I/O implementation, bundler may include optional `time` property, which is a number in milliseconds that takes to process a request. This property can be added on an item level to measure how much time did it take to do an individual I/O request, as well as on a bundle level to measure the whole bundle.
+In order to profile an I/O implementation, bundler may include optional `time` property, which is a number in milliseconds that takes to process a request.
+
+This property can be added on an item level to measure how much time did it take to do an individual I/O request:
+
+```js
+{
+  "options": {"url": "/abc"}, // options object
+  "time": 200, // in ms
+  "response": {
+    // a response object described above
+  }
+}
+```
+
+It can be added on a bundle level to measure the whole bundle:
+
+```js
+{
+  "bundle": "bundle",
+  "time": 300, // in ms
+  "results": [
+    // a list of result items
+  ]
+}
+```
 
 # Reference implementation
 
