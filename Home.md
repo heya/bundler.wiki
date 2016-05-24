@@ -21,4 +21,4 @@ app.use('/bundle', router);
 // the rest of the setup
 ```
 
-All parameters can be found in [Instrumentation](Instrumentation).
+All supported parameters can be found in [Instrumentation](Instrumentation).
