@@ -8,6 +8,10 @@ Bundler can be instrumented using following parameters:
   * `maxRequests` &mdash; a positive integer number, which specifies the maximal size of an acceptable bundle.
     To prevent a denial-of-service attack, and reduce a potential for amplification of I/O requests, set it to a reasonable
     number. Default: 20.
+  * `setHeaders(results, res)` &mdash; takes an array of result objects returned by
+    [request](https://www.npmjs.com/package/request), or error objects, and a bundle result object.
+    Its return value is ignored. The procedure may set headers on the result object, or modify it in any other way.
+    Note: the content type header will be overridden with `'application/json'`. Default: nothing.
 * Data-processing function properties.
   * `processResult(data, req)` &mdash; takes a created data object (described in the [protocol](Protocol)),
     and an original bundle request object,
