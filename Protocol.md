@@ -18,12 +18,12 @@ Every result item has a following structure:
 
 ```js
 {
-  "options": {"url": "/abc"}, // options object
+  "options": {"url": "/abc"},  // options object
   "response": {
-    "status":       200,      // an HTTP status code
-    "statusText":   "OK",     // an HTTP status text corresponding to status code
-    "responseType": "",       // taken from options.responseType, or an empty string
-    "responseText": "{a:1}",  // a payload as a string
+    "status":       200,       // an HTTP status code
+    "statusText":   "OK",      // an HTTP status text corresponding to status code
+    "responseType": "",        // taken from options.responseType, or an empty string
+    "responseText": "[1,2,3]", // a payload as a string
     "headers": "Content-Type: application/json" // raw headers
   }
 }
@@ -49,6 +49,36 @@ The next batch of properties is directly related to an underlying [XHR request](
 * `timeout` is a [wait time](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/timeout) for a request in milliseconds as a number. Default: not set.
 * `responseType` is a requested [response type](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseType) as a string. It can be: `'json'`, `'arraybuffer'`, `'blob'`, `'document'`, `'text'`, or `''`. Essentially it defines an automatic conversion of a received response in [`response`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/response) property of XHR, which is used by `io()` to return a value. Default: not set.
 * `mime` is a string used to [override a returned MIME type](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest#overrideMimeType()) in `Content-Type` response header. Default: not set.
+
+# Extensions
+
+## Raw JSON objects
+
+Starting with version **1.0.5** of [heya/io](https://github.com/heya/io), it understands to recreate `responseText` from JSON representation. For that to work following conditions should be met:
+
+* `responseType` is `"json"`.
+* `responseText` is ignored. In order to save some bandwidth it is advisable not to include it at all.
+* `response` is a valid JSON object to be transferred.
+* `headers` are to include `Content-Type` as `application/json` for consistency.
+
+It allows to reformulate the previous example like that:
+
+```js
+{
+  "options": {"url": "/abc"},  // options object
+  "response": {
+    "status":       200,       // an HTTP status code
+    "statusText":   "OK",      // an HTTP status text corresponding to status code
+    "responseType": "json",    // should be "json"
+    "response":     [1,2,3],   // a payload as an object
+    "headers": "Content-Type: application/json" // raw headers
+  }
+}
+```
+
+This extension is used mainly for debugging, because usually a debugger makes it easier to inspect an object, than its textual representation &mdash; the former can be represented in a hierarchical fashion, while the latter looks like a huge string with multiple escaped characters.
+
+Another reason is that sometimes we already have JSON objects to send. Using this extension we can avoid an extra call to `JSON.stringify()`.
 
 # Optional: timing
 
