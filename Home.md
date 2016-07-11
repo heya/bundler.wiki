@@ -22,3 +22,7 @@ app.use('/bundle', router);
 ```
 
 All supported parameters can be found in [Instrumentation](Instrumentation).
+
+Don't forget to check out code snippets in the cookbooks:
+
+* [Cookbook: debugging](./Cookbook:-debugging).
