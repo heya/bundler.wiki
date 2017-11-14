@@ -40,7 +40,7 @@ The rest of properties are all optional with reasonable defaults:
 * `method` is an [HTTP method](https://tools.ietf.org/html/rfc2616#section-9) (including [PATCH](https://tools.ietf.org/html/rfc5789)) as a string. Default: `'GET'`.
 * `query` is a query dictionary (a key/value hash), which is used to form a query part of URL after `'?'`. Values of such dictionary can be strings, or arrays of strings to form multiple values with the same key. If URL already contains a query part, it is added as is without checking for duplicates. Default: none.
 * `data` is a data object to send. For GET method it is assumed to be a query object, if `query` is not specified. For all other requests, it is assumed to be a payload. `data` is assumed to be a JSON object. Default: none.
-* `headers` is a dictionary (a key/value hash), which is used to set request headers. Values of such a dictionary can be strings, or arrays of strings to form multiple values with the same key. Default: none, but if there is no `Accept` header, it is set to `application/json`.
+* `headers` is a dictionary (a key/value hash), which is used to set request headers. Values of such dictionary can be strings, or arrays of strings to form multiple values with the same key. Default: none, but if there is no `Accept` header, it is set to `application/json`.
 
 The next batch of properties is directly related to an underlying [XHR request](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest):
 
