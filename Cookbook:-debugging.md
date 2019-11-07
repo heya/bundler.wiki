@@ -11,7 +11,7 @@ var express = require('express');
 var app = express();
 var router = express.Router();
 
-router.put('/', instrumentBundle({
+router.put('/', bundler({
   isUrlAcceptable: isUrlAcceptable,
   processResult:   processResult
 }));
